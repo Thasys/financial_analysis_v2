@@ -1,0 +1,9 @@
+pandas
+sqlalchemy
+mysql-connector-python
+python-dotenv
+crewai
+langchain-openai
+langchain-core
+pymysql
+streamlit

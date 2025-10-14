@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # Serviço do Banco de Dados MySQL
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD} # Pega a senha do arquivo .env
+      MYSQL_DATABASE: ${DB_NAME}         # Pega o nome do banco do .env
+    volumes:
+      - mysql-data:/var/lib/mysql # Persiste os dados do banco
+    ports:
+      - "3307:3306" # Mapeia a porta do container para a 3307 na sua máquina para evitar conflitos
+
+  # Serviço da Aplicação Python/Streamlit
+  app:
+    build: . # Constrói a imagem a partir do Dockerfile no diretório atual
+    container_name: financial_app
+    restart: always
+    depends_on:
+      - db # Garante que o container do banco de dados inicie antes da aplicação
+    ports:
+      - "8501:8501" # Mapeia a porta do Streamlit
+    volumes:
+      - .:/app # Mapeia o código local para o container (facilita o desenvolvimento)
+    env_file:
+      - .env # Carrega as variáveis de ambiente do arquivo .env para dentro do container
+
+volumes:
+  mysql-data: # Define o volume para persistência do banco
